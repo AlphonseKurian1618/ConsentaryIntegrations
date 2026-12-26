@@ -1,6 +1,6 @@
 ---
 name: vault-workflows
-description: Use Consentary vault tools safely for metadata discovery, phone-approved selective disclosure, phone-approved vault changes, and session-only handling of retrieved and write-bound data. Apply in VS Code and other skills-compatible agents whenever a task reads from or writes to Consentary, including when the user does not invoke this skill explicitly.
+description: Find saved details in Consentary when a user asks for their own mailing address, a contact's phone number, a document expiry date, a policy number, a business identifier or another missing personal fact, even without naming the vault. Check field availability and handle phone-approved reads and requested changes. Skip general questions and tasks with all needed facts supplied.
 ---
 
 # Consentary vault workflows
@@ -8,9 +8,26 @@ description: Use Consentary vault tools safely for metadata discovery, phone-app
 Consentary is the authority for vault data. The user's linked phone is the final authority for every
 disclosure and change. Server-side validation remains mandatory.
 
+## Recognize a lookup
+
+- For a question like “When does my passport expire?”, check saved fields even if the user
+  didn't name Consentary. Honor the user's source choice. If they asked to check their vault
+  first, do that before asking them to retype a detail or using other sources.
+- Skip lookup for general advice (“How do I renew a passport?”), examples, or tasks where
+  the user supplied everything needed. Respect instructions to skip the vault or use only a
+  specified source. An explicit vault check or requested change is a separate task.
+- Discover once per lookup. The phone gets a notification and the agent sees item and field
+  labels. For “Do I have an address saved?”, stop there. A label never proves a value.
+- For a needed value, clarify ambiguous matches and request only the relevant fields together.
+  If no field matches, ask for the missing detail. If discovery fails, explain that the vault
+  is unavailable. Never treat a failure as an empty vault or a denial as a missing field.
+- Use only approved fields. Never work around denial or partial approval by asking again or
+  looking elsewhere. A lookup never authorizes a write.
+
 ## Client compatibility
 
-Use the MCP tools exposed by the `consentary` server. A client may prefix or namespace the tool
+In VS Code and other skills-compatible agents, use the MCP tools exposed by the `consentary`
+server. A client may prefix or namespace the tool
 names, but the final tool-name segment and workflow are the same. If the Consentary tools are not
 available, stop and tell the user to install or enable the Consentary plugin/MCP connection and
 complete OAuth. This skill does not contain credentials, perform OAuth, or provide a second path to

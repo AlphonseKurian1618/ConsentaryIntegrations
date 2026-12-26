@@ -1,7 +1,7 @@
 {
   "name": "consentary-vault",
-  "version": "1.0.1",
-  "description": "Use Consentary's phone-approved vault through one reusable remote MCP workflow.",
+  "version": "1.1.0",
+  "description": "Find saved details such as addresses, contacts and document expiry dates in Consentary. Approve each disclosure or change on your iPhone.",
   "author": {
     "name": "Consentary",
     "url": "https://consentary.com"
@@ -14,7 +14,7 @@
   "interface": {
     "displayName": "Consentary Vault",
     "shortDescription": "Phone-approved access to your local vault",
-    "longDescription": "Discover vault metadata, selectively disclose approved values, and propose vault changes that remain subject to review on the linked iPhone.",
+    "longDescription": "Check which details you have saved, look up a mailing address or a policy number, and review proposed changes. ChatGPT can see item and field names. You choose which values to share on your iPhone.",
     "developerName": "Consentary",
     "category": "Productivity",
     "capabilities": ["Remote MCP", "OAuth", "Selective disclosure", "Phone-approved changes"],
@@ -23,7 +23,7 @@
     "termsOfServiceURL": "https://consentary.com/terms",
     "defaultPrompt": [
       "Show what information is available in my Consentary vault without requesting values.",
-      "Ask my phone to share only the Consentary fields I select.",
+      "When does my passport expire? Request only the expiration date.",
       "Inspect Consentary templates, then propose a vault change for phone review."
     ],
     "brandColor": "#163B83"

@@ -239,7 +239,7 @@ def validate() -> None:
         "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
     )
     assert portable_manifest["name"] == "consentary-vault"
-    assert portable_manifest["version"] == "1.0.1"
+    assert portable_manifest["version"] == "1.1.0"
     assert claude_manifest["version"] == portable_manifest["version"]
     assert openai_manifest["version"] == portable_manifest["version"]
 

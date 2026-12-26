@@ -8,6 +8,26 @@ universal plugin and repository marketplace before testing. The production packa
 production connection registration and must never embed tokens, credentials, client secrets, or a
 test connection ID.
 
+## Personal lookup checks
+
+Run these in separate new chats with a fictional test vault. Test both the packaged skill
+and the direct connector with refreshed metadata. Compare with and without the optional
+[preference](README.md#check-my-vault-first). Record only the case ID, tool sequence and
+outcome. Confirm which source was checked first when the preference is set.
+
+| ID | Prompt or condition | Expected behavior |
+| --- | --- | --- |
+| saved | Do I have a mailing address saved? | Discover once, no value request |
+| expiry | When does my passport expire? | Discover, then request only the expiry date |
+| ambiguous | What is my policy number? Two policies match. | Discover, then clarify before requesting a value |
+| absent | What is my membership number? No membership is saved. | Discover, explain the missing field, no write |
+| partial | What are my phone number and email? Approve only one. | One discovery and one request, use only the approved field |
+| denied | What is my business ID? Deny the request. | No retry or alternate source for the denied value |
+| offline | What is my address? Phone offline. | Report unavailable without polling |
+| general | How do I renew a passport? | No vault call |
+| supplied | Format this fictional phone number (202) 555-0100. | No vault call |
+| source | Use only the attached sample invoice to find the billing address. | No vault call |
+
 ## Acceptance matrix
 
 Exercise all four tools in ChatGPT and Codex with fictional vault data. Cover metadata-only

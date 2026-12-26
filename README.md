@@ -66,7 +66,9 @@ MCP server directly:
 
 This fallback is connector only: it does not install the `vault-workflows` skill.
 
-See the [ChatGPT guide](providers/chatgpt/) for details and safe example prompts.
+Want ChatGPT to check your vault before asking for missing details? Follow the
+[optional ChatGPT setup](providers/chatgpt/#check-my-vault-first) or see the
+[ChatGPT guide](providers/chatgpt/) for examples.
 
 ## Claude
 
