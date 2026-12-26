@@ -57,6 +57,30 @@ Do not enter a client secret or paste an access token, authorization header, or 
 client must discover OAuth from the endpoint and open Consentary's browser sign-in flow. It may
 request `mcp:access offline_access`; it must never request `mobile:access`.
 
+## Check my vault first
+
+After connecting Consentary, you can ask ChatGPT to check for missing personal details
+without naming the vault each time. This is optional. Each check notifies your iPhone
+and shows ChatGPT item and field names. You choose which values to share.
+
+1. In ChatGPT on iPhone or Android, open **Settings → Customize ChatGPT** and enable
+   customization. On web or desktop, open **Settings → Personalization → Custom instructions
+   → ChatGPT**.
+2. Append the following text to your existing instructions and save. Leave personal values out.
+
+    ```text
+    For missing personal details like my address, contacts or document dates, check Consentary before asking me or using memory or other sources. If I ask whether a field exists, check names only. Request only what this chat needs with my iPhone approval. Never save vault data to memory or work around a denial. Tell me if a field is missing or unavailable. Skip the vault for general questions and follow my source choices.
+    ```
+
+3. In a new chat, try “Do I have a mailing address saved?” Expect a check of field names
+   without a request to share your address. “How do I format a mailing address?” should
+   need no vault access.
+
+ChatGPT may still skip a lookup. You can select Consentary with **@** for a specific
+request. To undo the preference, remove the added text and save. This affects neither
+phone approvals nor your ChatGPT retention settings.
+See [ChatGPT Custom Instructions](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions).
+
 ## Example prompts
 
 - **Metadata only:** “Show what kinds of information are available in my Consentary vault. Do not
